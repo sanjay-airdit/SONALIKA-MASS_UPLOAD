@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: qudgmaterialmassupload
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        log: 5
+        target:
+          destination: AIRDIT_HANA_S4P_CC
+          url: http://103.194.234.17:8010
+          client: '200'
+        app:
+          name: ZAIDGMATMAIN
+          description: Material Main Application Mass upload
+          package: zqu-dg-matui
+          transport: S4PK900125
+        exclude:
+          - /test/

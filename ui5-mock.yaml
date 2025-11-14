@@ -1,0 +1,116 @@
+specVersion: "3.1"
+metadata:
+  name: qudgmaterialmassupload
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /sap/opu/odata/sap/ZP_QU_DG_CONFGREQ_CDS
+            url: http://103.194.234.17:8010
+            client: '200'
+            destination: AIRDIT_HANA_S4P_CC
+          - path: /sap/opu/odata/sap/ZC_QUDG_MATERIALMASSUPLOAD_CDS
+            url: http://airdithanaprd.airditsoftware.com:8010
+            client: '200'
+            destination: AIRDIT_HANA_S4P_CC
+          - path: /sap/opu/odata/sap/ZQU_DG_MAT_MASS_UPLOAD_SRV
+            url: http://103.194.234.17:8010
+            client: '200'
+            destination: AIRDIT_HANA_S4P_CC
+            authenticationType: BasicAuthentication
+          - path: /sap/opu/odata/sap/ZP_QU_DG_MARA_MASSREQ_BND
+            url: http://103.194.234.17:8010
+            client: '200'
+            destination: AIRDIT_HANA_S4P_CC
+            authenticationType: BasicAuthentication
+          - url: http://103.194.234.17:8010
+            client: '200'
+            authenticationType: BasicAuthentication
+            destination: AIRDIT_HANA_S4P_CC
+            path: /sap
+          - url: http://103.194.234.17:8010
+            client: '200'
+            authenticationType: BasicAuthentication
+            destination: AIRDIT_HANA_S4P_CC
+            path: /sap/opu/odata/sap/ZP_QU_DG_MARAMASS_BND/
+          - url: http://103.194.234.17:8010
+            client: '200'
+            authenticationType: BasicAuthentication
+            destination: AIRDIT_HANA_S4P_CC
+            path: /sap/opu/odata/sap/ZP_QU_DG_MYTASK_BND/
+          - url: http://103.194.234.17:8010
+            client: '200'
+            authenticationType: BasicAuthentication
+            destination: AIRDIT_HANA_S4P_CC
+            path: /sap/opu/odata/sap/ZQU_DG_ATTACHMENT_COMMENT_SRV/
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/ZQU_DG_MATERIAL_MASS_UPLOAD_SRV
+            generateMockData: true
+            metadataXmlPath: ./webapp/localService/ZQU_DG_MATERIAL_MASS_UPLOAD_SRV/metadata.xml
+            mockdataRootPath: ./webapp/localService/ZQU_DG_MATERIAL_MASS_UPLOAD_SRV/mockdata
+          - urlPath: /sap/opu/odata/sap/ZQU_DG_MAT_MASS_UPLOAD_SRV
+            generateMockData: true
+            metadataXmlPath: ./webapp/localService/ZQU_DG_MAT_MASS_UPLOAD_SRV/metadata.xml
+            mockdataRootPath: ./webapp/localService/ZQU_DG_MAT_MASS_UPLOAD_SRV/mockdata
+          - urlPath: /sap/opu/odata/sap/ZP_QU_DG_MARA_MASSREQ_BND
+            metadataPath: ./webapp/localService/ZP_QU_DG_MARA_MASSREQ_BND/metadata.xml
+            mockdataPath: ./webapp/localService/ZP_QU_DG_MARA_MASSREQ_BND/mockdata
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZP_QU_DG_PRO_STEP_ROLE_CDS
+            metadataPath: ./webapp/localService/ZP_QU_DG_PRO_STEP_ROLE_CDS/metadata.xml
+            mockdataPath: ./webapp/localService/ZP_QU_DG_PRO_STEP_ROLE_CDS/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZP_QU_DG_WORKITM_RQSTS_SRV
+            metadataPath: ./webapp/localService/ZP_QU_DG_WORKITM_RQSTS_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/ZP_QU_DG_WORKITM_RQSTS_SRV/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZQU_DG_WF_GETLOG_SRV_01
+            metadataPath: ./webapp/localService/ZQU_DG_WF_GETLOG_SRV_01/metadata.xml
+            mockdataPath: ./webapp/localService/ZQU_DG_WF_GETLOG_SRV_01/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZP_QU_DG_MARAMASS_BND
+            metadataPath: ./webapp/localService/ZP_QU_DG_MARAMASS_BND/metadata.xml
+            mockdataPath: ./webapp/localService/ZP_QU_DG_MARAMASS_BND/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZP_QU_DG_MYTASK_BND
+            metadataPath: ./webapp/localService/ZP_QU_DG_MYTASK_BND/metadata.xml
+            mockdataPath: ./webapp/localService/ZP_QU_DG_MYTASK_BND/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/ZQU_DG_ATTACHMENT_COMMENT_SRV
+            metadataPath: ./webapp/localService/ZQU_DG_ATTACHMENT_COMMENT_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/ZQU_DG_ATTACHMENT_COMMENT_SRV/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/ZC_QU_DG_MATERIALREQUESTS_CDS/ZC_QU_DG_MATERIALREQUESTS_CDS_Annotation.xml
+            urlPath: /destinations/Airdit_HANA/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZC_QU_DG_MATERIALREQUESTS_CD_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZP_QU_DG_CONFGREQ_CDS/ZP_QU_DG_CONFGREQ_CDS_Annotation.xml
+            urlPath: /destinations/Airdit_HANA/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_CONFGREQ_CDS_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZC_QUDG_MATERIALMASSUPLOAD_CDS/ZC_QUDG_MATERIALMASSUPLOAD_CDS_Annotation.xml
+            urlPath: /destinations/Airdit_HANA_R/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZC_QUDG_MATERIALMASSUPLOAD_C_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZP_QU_DG_MARA_MASSREQ_BND/ZP_QU_DG_MARA_MASSREQ_BND_Annotation.xml
+            urlPath: /destinations/AIRDIT_HANA_S4P_CC/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MARA_MASSREQ_BND_VAN',Version='0001')/$value/
+          - localPath: ./webapp/annotations/annotationOverviewPage.xml
+            urlPath: annotations/annotationOverviewPage.xml
+          - localPath: ./webapp/localService/ZP_QU_DG_MARAMASS_BND/ZP_QU_DG_MARAMASS_BND_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MARAMASS_BND_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/ZP_QU_DG_MYTASK_BND/ZP_QU_DG_MYTASK_BND_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MYTASK_BND_VAN',Version='0001')/$value/

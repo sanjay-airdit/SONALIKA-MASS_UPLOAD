@@ -1,0 +1,248 @@
+<mvc:View
+    height="100%"
+    controllerName="qudgmaterialmassupload.controller.MainPageList"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:chart="sap.suite.ui.commons"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:layout="sap.ui.layout"
+    xmlns:smartchart="sap.ui.comp.smartchart"
+>
+    <f:DynamicPage
+        id="dynamicPage"
+        stickySubheaderProvider="ShoppingCartWizard"
+        class="sapUiNoContentPadding"
+        showFooter="true"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Material Mass Upload" />
+                </f:heading>
+                <f:expandedContent>
+                    <Title
+                        id="idRequest"
+                        text=""
+                    />
+                </f:expandedContent>
+
+                <f:content>
+                    <!-- <OverflowToolbar>
+                        <GenericTag text="Total" status="None" design="StatusIconHidden" class="sapUiMediumMarginBegin" visible="{graphStatsModel>/visible}">
+                            <ObjectNumber number="{graphStatsModel>/totalCount}" emphasized="false" state="None" />
+                        </GenericTag>
+
+                        <GenericTag text="Errors" status="Error" design="StatusIconHidden" class="sapUiMediumMarginBegin" visible="{graphStatsModel>/visible}">
+                            <ObjectNumber number="{graphStatsModel>/errorCount}" emphasized="false" state="Error" />
+                        </GenericTag>
+
+                        <GenericTag text="Without Errors" status="Success" design="StatusIconHidden" class="sapUiMediumMarginBegin" visible="{graphStatsModel>/visible}">
+                            <ObjectNumber number="{graphStatsModel>/noErrorCount}" emphasized="false" state="Success" />
+                        </GenericTag>
+                    </OverflowToolbar> -->
+                </f:content>
+
+                <!-- <f:actions>
+                    <ProgressIndicator id="idProgressIndicator" class="sapUiSmallMargin" percentValue="0" displayValue="0%" showValue="true" state="Information" displayOnly="true" width="30vw" />
+                    <Button type="Ghost" icon="sap-icon://open-command-field" press="onNavigateToAnotherApp"></Button>
+                </f:actions> -->
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <ProgressIndicator id="idProgressIndicator" class="sapUiSmallMargin" percentValue="0" displayValue="0%" showValue="true" state="Information" displayOnly="true" width="100%" />
+            </f:DynamicPageHeader>
+        </f:header> -->
+        <f:content>
+            <Wizard
+                id="idCreateMaterialWizard"
+                class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+                complete="wizardCompletedHandler"
+                renderMode="Page"
+                showNextButton="false"
+                navigationChange="onNavChange"
+            >
+                <WizardStep
+                    id="idMaterialType"
+                    title="Choose Material Type"
+                    validated="false"
+                >
+                    <MessageStrip
+                        class="sapUiSmallMarginBottom"
+                        text="Select Material Type to Proceed."
+                        showIcon="true"
+                    />
+                    <VBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                        height="100%"
+                    >
+                        <MultiComboBox
+                            id="idMultiCombo"
+                            items="{/I_MaterialType}"
+                            width="20rem"
+                            required="true"
+                            placeholder="Select Material Type"
+                            selectionChange="onChangeMaterialType"
+                        >
+                            <items>
+                                <core:ListItem
+                                    text="{path: 'MaterialType', formatter: '.formatMaterialType'}"
+                                    key="{MaterialType}"
+                                />
+                            </items>
+                        </MultiComboBox>
+
+                        <HBox>
+                            <Button
+                                text="Edit"
+                                press="onPressEdit"
+                                class="sapUiTinyMarginEnd"
+                                enabled="{buttonModel>/editButton}"
+                            />
+                            <Button
+                                text="Clear"
+                                type="Default"
+                                press="onPressClear"
+                                class="sapUiTinyMarginEnd"
+                                enabled="{buttonModel>/clearButton}"
+                            />
+                            <Button
+                                text="Submit"
+                                type="Emphasized"
+                                press="onPressSubmit"
+                                class="sapUiTinyMarginEnd"
+                                enabled="{buttonModel>/submitButton}"
+                            />
+                        </HBox>
+                    </VBox>
+                </WizardStep>
+
+                <WizardStep
+                    id="idUpDoExcel"
+                    title="Upload / Download Excel"
+                    validated="false"
+                >
+                    <Table
+                        id="idMtype_table"
+                        inset="false"
+                        class='sapUiTinyMarginTop'
+                        items="{MaterialType>/}"
+                        growing="true"
+                        growingThreshold="5"
+                    >
+                        <columns>
+                            <Column width="14rem">
+                                <Text text="Material Type" />
+                            </Column>
+                            <Column width="10rem">
+                                <Text text="Download Template" />
+                            </Column>
+                            <Column width="10rem">
+                                <Text text="Upload" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem
+                                type="Active"
+                                press="onGetid"
+                            >
+                                <cells>
+                                    <ObjectIdentifier
+                                        title="{MaterialType>mType}"
+                                    />
+                                    <Button
+                                        type="Emphasized"
+                                        press="onClickDownloadTemplate"
+                                        icon="sap-icon://download"
+                                    />
+                                    <u:FileUploader
+                                        id="uploadedDoc"
+                                        fileType="xlsx"
+                                        sendXHR="true"
+                                        name="myFileUpload"
+                                        buttonText="Browse"
+                                        useMultipart="false"
+                                        placeholder="Choose a file..."
+                                        tooltip="Upload your file to the local server"
+                                        uploadComplete="handleUploadComplete"
+                                        enabled="{buttonModel>/docSubmitButton}"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                    <VBox
+                        justifyContent="End"
+                        alignItems="End"
+                        class="sapUiMediumMarginTop"
+                    >
+                        <Button
+                            press="onSubmitopenFrag"
+                            type="Emphasized"
+                            text='Submit'
+                            enabled="{buttonModel>/docSubmitButton}"
+                        />
+                    </VBox>
+                </WizardStep>
+
+                <!-- <WizardStep id="idOverview" title="Overview" validated="false">
+
+                    <HBox fitContainer="false" class="sapUiMediumMargin">
+                        <VBox width="30%" class="sapUiSmallMarginEnd">
+                            <smartchart:SmartChart class="sapUiMediumMarginEnd" id="smartErrorChart" enableAutoBinding="false" entitySet="ZI_QU_DG_Mara_Errorcount" header="Results" showFullScreenButton="true" selectionMode="Single" showChartTooltip="true" showDrillBreadcrumbs="false" showDetailsButton="false" showDrillButtons="false" showSemanticNavigationButton="true" height="40vh" beforeRebindChart="onBeforeRebindChart" showLegendButton="false" requestAtLeastFields="Errors,Without_Errors" useChartPersonalisation="false" showZoomButtons="false"/>
+                        </VBox>
+                        <VBox width="70%">
+                            <smartTable:SmartTable id="smartErrorTable" entitySet="ZP_QU_DG_MARA_MASSREQ" tableType="Table" useExportToExcel="false" header="Materials" showRowCount="true" enableAutoBinding="true" beforeRebindTable="onBeforeRebindTable"  showTablePersonalisation="false" requestAtLeastFields="SNo,maktx,Mtart,Mtbez,Mbrsh,Meins,IsError,Matnr">
+                                <Table id="idErrorTable" growing="true" mode="MultiSelect">
+                                    <columns>
+                                        <Column id='Action' width="70px">
+                                            <customData>
+                                                <core:CustomData key="p13nData" value='\{"columnKey": "Kzgvh", "columnIndex": 10, "columnWidth": "70px"}'/>
+                                            </customData>
+                                            <Text text="Actions" textAlign="Center" />
+                                        </Column>
+                                    </columns>
+
+                                    <items>
+                                        <ColumnListItem highlight="{path:'IsError', formatter:'.formatRowHighlight'}" vAlign="Middle" press="">
+                                            <cells>
+                                                <Button icon="sap-icon://overflow" press=".onActionButtonPress">
+                                                    <dependents>
+                                                        <core:Fragment fragmentName="qudgmaterialmassupload.fragments.ErrorActionFragment" type="XML" />
+                                                    </dependents>
+                                                </Button>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </smartTable:SmartTable>
+                        </VBox>
+                    </HBox>
+                </WizardStep> -->
+            </Wizard>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer />
+                <ToolbarSpacer />
+                <!-- <Button text="Proceed" press="onPressProceed" type="Emphasized" visible="{graphStatsModel>/proceed}" /> -->
+                <Button
+                    text="Cancel"
+                    press="onPressCancel"
+                    type="Emphasized"
+                    visible="true"
+                />
+                <!-- <Button text="Proceed Without Errors" press="onPressProceedWihoutError" type="Emphasized" enabled="{graphStatsModel>/proceedWithoutError}" /> -->
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

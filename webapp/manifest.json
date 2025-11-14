@@ -1,0 +1,376 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "qudgmaterialmassupload",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.13.4",
+      "toolsId": "ec4552c6-902c-4bb5-be4b-8e2f79b19f20"
+    },
+    "dataSources": {
+      "ZQU_DG_MAT_MASS_UPLOAD_SRV": {
+        "uri": "/sap/opu/odata/sap/ZQU_DG_MAT_MASS_UPLOAD_SRV",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZQU_DG_MAT_MASS_UPLOAD_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZP_QU_DG_PRO_STEP_ROLE_CDS": {
+        "uri": "/sap/opu/odata/sap/ZP_QU_DG_PRO_STEP_ROLE_CDS",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZP_QU_DG_PRO_STEP_ROLE_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZP_QU_DG_MARA_MASSREQ_BND_Annotation": {
+        "uri": "/destinations/AIRDIT_HANA_S4P_CC/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MARA_MASSREQ_BND_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZP_QU_DG_MARA_MASSREQ_BND/ZP_QU_DG_MARA_MASSREQ_BND_Annotation.xml"
+        }
+      },
+      "ZP_QU_DG_MARA_MASSREQ_BND": {
+        "uri": "/sap/opu/odata/sap/ZP_QU_DG_MARA_MASSREQ_BND",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZP_QU_DG_MARA_MASSREQ_BND_Annotation",
+            "annotationOverviewPage"
+          ],
+          "localUri": "localService/ZP_QU_DG_MARA_MASSREQ_BND/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZP_QU_DG_WORKITM_RQSTS_SRV": {
+        "uri": "/sap/opu/odata/sap/ZP_QU_DG_WORKITM_RQSTS_SRV",
+        "type": "OData",
+        "settings": {
+          "localUri": "localService/ZP_QU_DG_WORKITM_RQSTS_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZQU_DG_WF_GETLOG_SRV_01": {
+        "uri": "/sap/opu/odata/sap/ZQU_DG_WF_GETLOG_SRV_01",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZQU_DG_WF_GETLOG_SRV_01/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "annotationOverviewPage": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotationOverviewPage.xml",
+        "settings": {
+          "localUri": "annotations/annotationOverviewPage.xml"
+        }
+      },
+      "ZP_QU_DG_MARAMASS_BND_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MARAMASS_BND_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZP_QU_DG_MARAMASS_BND/ZP_QU_DG_MARAMASS_BND_VAN.xml"
+        }
+      },
+      "ZP_QU_DG_MARAMASS_BND": {
+        "uri": "/sap/opu/odata/sap/ZP_QU_DG_MARAMASS_BND/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZP_QU_DG_MARAMASS_BND_VAN"
+          ],
+          "localUri": "localService/ZP_QU_DG_MARAMASS_BND/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZP_QU_DG_MYTASK_BND_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZP_QU_DG_MYTASK_BND_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZP_QU_DG_MYTASK_BND/ZP_QU_DG_MYTASK_BND_VAN.xml"
+        }
+      },
+      "ZP_QU_DG_MYTASK_BND": {
+        "uri": "/sap/opu/odata/sap/ZP_QU_DG_MYTASK_BND/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZP_QU_DG_MYTASK_BND_VAN"
+          ],
+          "localUri": "localService/ZP_QU_DG_MYTASK_BND/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZQU_DG_ATTACHMENT_COMMENT_SRV": {
+        "uri": "/sap/opu/odata/sap/ZQU_DG_ATTACHMENT_COMMENT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/ZQU_DG_ATTACHMENT_COMMENT_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "services": {
+      "ShellUIService": {
+        "factoryName": "sap.ushell.ui5service.ShellUIService"
+      }
+    },
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.123.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "qudgmaterialmassupload.i18n.i18n"
+        }
+      },
+      "MaterialType": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "BatchModel": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "ZQU_DG_MAT_MASS_UPLOAD_SRV": {
+        "dataSource": "ZQU_DG_MAT_MASS_UPLOAD_SRV",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "ZP_QU_DG_WORKITM_RQSTS_SRV": {
+        "dataSource": "ZP_QU_DG_WORKITM_RQSTS_SRV",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "WorkFlowModel": {
+        "dataSource": "ZQU_DG_WF_GETLOG_SRV_01",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "ZP_QU_DG_PRO_STEP_ROLE_CDS": {
+        "dataSource": "ZP_QU_DG_PRO_STEP_ROLE_CDS",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "": {
+        "dataSource": "ZP_QU_DG_MARA_MASSREQ_BND",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "ZP_QU_DG_MYTASK_BND": {
+        "dataSource": "ZP_QU_DG_MYTASK_BND",
+        "preload": true,
+        "settings": {}
+      },
+      "ZQU_DG_ATTACHMENT_COMMENT_SRV": {
+        "dataSource": "ZQU_DG_ATTACHMENT_COMMENT_SRV",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "qudgmaterialmassupload.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "MainPage",
+          "pattern": "",
+          "target": [
+            "TargetMainPage"
+          ]
+        },
+        {
+          "name": "RouteDetailsPage",
+          "pattern": "DetailsPage/{id}",
+          "target": [
+            "TargetDetailsPage"
+          ]
+        },
+        {
+          "name": "MainPageList",
+          "pattern": "MainPageList",
+          "target": [
+            "TargetMainPageList"
+          ]
+        },
+        {
+          "name": "ExtendMassUpload",
+          "pattern": "ExtendMassUpload",
+          "target": [
+            "TargetExtendMassUpload"
+          ]
+        },
+        {
+          "name": "OverViewPage",
+          "pattern": "OverViewPage/{Reqid}/{req_status}",
+          "target": [
+            "TagretOverViewPage"
+          ]
+        },
+        {
+          "name": "StatusPage",
+          "pattern": "StatusPage/{Reqid}",
+          "target": [
+            "StatusPage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMainPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "MainPage",
+          "viewName": "MainPage"
+        },
+        "TargetMaterialList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "MaterialList",
+          "viewName": "MaterialList"
+        },
+        "TargetDetailsPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "DetailsPage",
+          "viewName": "DetailsPage",
+          "cache": {
+            "maxSize": 0,
+            "maxEntries": 0,
+            "maxAge": -1
+          }
+        },
+        "TargetMainPageList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "MainPageList",
+          "viewName": "MainPageList"
+        },
+        "TargetExtendMassUpload": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ExtendMassUpload",
+          "viewName": "ExtendMassUpload"
+        },
+        "TagretOverViewPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "OverViewPage",
+          "viewName": "OverViewPage"
+        },
+        "StatusPage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "StatusPage",
+          "viewName": "StatusPage"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "qudgmaterialmassupload.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}
