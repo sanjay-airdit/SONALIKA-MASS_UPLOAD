@@ -6,7 +6,16 @@ sap.ui.define([
     return Controller.extend("qudgmaterialmassupload.controller.DetailsPage", {
 
         onInit: function () {
-            debugger;
+            
+            
+
+
+
+
+
+
+
+            
             this.getOwnerComponent().getRouter().getRoute("RouteDetailsPage").attachPatternMatched(this._onPatternMatched, this);
         },
 
